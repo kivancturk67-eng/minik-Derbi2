@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minik Derbi</title>
+<meta name="claude:search" content="Tarayıcıda oynanan 3D futbol oyunu. Gerçek insan oranlı oyuncular, ışıklı gece stadı, dolu tribünler, yayın kamerası ve gol tekrarlarıyla altıya altı maç. Klavye ya da dokunmatik kumandayla bilgisayara karşı dostluk maçı, üç turlu kupa veya kariyer modu oynanır. Faul, ofsayt, serbest vuruş, penaltı, korner ve seçmeli gol sevinçleri, Türkçe sesli maç spikeri ve altyazı vardır. Kariyerde isim ve numara seçilir, lig maçları oynanır, reytinge göre transfer teklifi gelir; üç ayrı kariyer kaydı tutulur, istenen silinir. 3D soccer / football game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--paper:#f5f8f4;--ink:#0b1410;--hot:#f0401f;--soft:#1f2e27;--dim:#b3c2b9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0b1410;color:var(--paper);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:700;line-height:1;margin:0}
+button{font:700 16px/1.2 Barlow,system-ui,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:8px;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#vin{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 58%,#00060a99 118%)}
+#yuk{position:fixed;inset:0;background:#0b1410;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;z-index:9}
+#yuk h1{font-size:64px}#yuk p{margin:0;max-width:32em}
+#yuk div{width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+#yuzde{display:block;height:100%;width:4%;background:var(--hot);transition:width .2s}
+#hud{position:fixed;top:14px;left:14px;right:14px;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+#hud button{pointer-events:auto;background:#0b1410d9;width:44px;padding:0;display:grid;place-items:center;flex:none}
+#hud svg{width:22px;height:22px}
+#board{display:flex;align-items:stretch;height:44px;border-radius:8px;overflow:hidden;background:#0b1410ee;margin-right:auto;font:700 24px/44px "Barlow Condensed",Barlow,"Arial Narrow",sans-serif}
+#board b{padding:0 12px 0 20px;position:relative}
+#board b::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:6px;border-radius:2px;background:linear-gradient(var(--k) 60%,var(--k2) 60%)}
+#sc{background:var(--paper);color:var(--ink);padding:0 14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#clk{background:var(--hot);color:#fff;padding:0 11px;min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
+#say{position:fixed;top:70px;left:0;right:0;text-align:center;font-size:clamp(38px,6.2vw,76px);color:#fff;pointer-events:none;padding:0 16px;text-shadow:0 3px 22px #000a,0 1px 3px #000}
+#say.az{font-size:34px;top:76px}#say.az small{font-size:16px;margin:0}
+#say small{display:block;font:700 20px/1.3 Barlow,sans-serif;margin-top:6px}
+#rozet{position:fixed;top:72px;left:14px;background:var(--hot);color:#fff;font-size:26px;padding:7px 14px;border-radius:8px;pointer-events:none}
+#rozet span{font:500 14px Barlow,sans-serif;margin-left:10px}
+#gecis{position:fixed;top:-10%;bottom:-10%;left:-60%;width:60%;background:linear-gradient(90deg,var(--hot) 0 18%,var(--ink) 18% 82%,var(--hot) 82%);transform:translateX(-10%) skewX(-14deg);pointer-events:none;visibility:hidden}
+#gecis.on{animation:g .62s cubic-bezier(.4,.1,.5,1)}
+@keyframes g{0%{visibility:visible;transform:translateX(-20%) skewX(-14deg)}100%{visibility:visible;transform:translateX(300%) skewX(-14deg)}}
+#alt{position:fixed;left:14px;right:14px;bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
+#plaka{background:#0b1410d9;border-radius:8px;padding:8px 14px 10px;width:210px}
+#ad{font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:6px}
+#plaka i,#sutg{display:block;height:5px;background:#ffffff30;border-radius:3px;overflow:hidden}
+#plaka u,#sutg u{display:block;height:100%;background:#53d06a}
+#sutg{height:9px;margin-top:7px;opacity:0}
+#radar{width:150px;height:96px;background:#0b1410b8;border-radius:8px;position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
+#joy{position:fixed;width:112px;height:112px;margin:-56px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff55;pointer-events:none;display:grid;place-items:center}
+#joy i{width:50px;height:50px;border-radius:50%;background:#ffffffd0}
+#pad{position:fixed;right:18px;bottom:22px;width:200px;height:170px;pointer-events:none}
+#pad button{position:absolute;border-radius:50%;pointer-events:auto;touch-action:none;color:#fff;opacity:.92}
+#bs{width:98px;height:98px;right:0;bottom:62px;background:var(--hot);font-size:19px}
+#bp{width:84px;height:84px;left:14px;bottom:0;background:var(--ink);border:2px solid #ffffff55}
+#bo{width:62px;height:62px;right:104px;bottom:104px;background:#2a5c42;font-size:15px;min-height:0}
+#sevinc{position:fixed;left:0;right:0;bottom:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 12px}
+#sevinc button{background:#0b1410e6;padding:0 14px;min-height:46px;touch-action:none}#sevinc button b{color:#ff8a6e;margin-right:4px}#sevinc button[aria-pressed=true]{background:var(--paper);color:var(--ink)}#sevinc button[data-i="6"]{background:var(--hot)}
+#seri{position:fixed;top:70px;left:14px;background:#0b1410e6;border-radius:8px;padding:8px 14px;display:grid;gap:4px;pointer-events:none}#seri div{display:flex;align-items:center;gap:6px}#seri b{width:46px;font:700 20px "Barlow Condensed",sans-serif}#seri i{width:14px;height:14px;border-radius:50%;border:2px solid #ffffff66}#seri i.g{background:#53d06a;border-color:#53d06a}#seri i.k{background:#ff5a3c;border-color:#ff5a3c}
+#altyazi{position:fixed;left:50%;bottom:122px;transform:translateX(-50%);max-width:min(620px,calc(100vw - 32px));width:max-content;background:#0b1410c9;border-radius:8px;padding:6px 14px;font-weight:700;font-size:17px;text-align:center;pointer-events:none}
+@media(pointer:coarse){#altyazi{bottom:auto;top:146px;font-size:15px;max-width:min(420px,calc(100vw - 150px))}}
+#tip{position:fixed;left:18px;bottom:130px;font-weight:700;pointer-events:none;background:#0b1410d9;padding:8px 14px;border-radius:8px;max-width:210px;font-size:15px;line-height:1.25}
+@media(pointer:coarse){#radar{bottom:auto;top:-1px;width:110px;height:70px;position:fixed;left:auto;right:14px;top:68px;transform:none}#plaka{width:160px;padding:6px 12px 8px}#ad{font-size:20px}}
+@media(max-width:420px){#board{font-size:20px}#board b{padding:0 8px 0 17px}#sc{padding:0 9px}#clk{padding:0 7px;min-width:42px}#hud{gap:4px;left:8px;right:8px}#hud button{width:40px}}
+</style>
+<canvas id="c" aria-label="3D futbol sahası"></canvas><div id="vin"></div>
+<div id="hud" hidden>
+  <div id="board"><span id="clk">01'</span><b id="n0"></b><span id="sc">0 - 0</span><b id="n1"></b></div>
+  <button id="cam" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM15 11l6-4v10l-6-4z" fill="currentColor"/></svg></button>
+  <button id="mute" aria-label="Sesi aç veya kapat"></button>
+  <button id="pause" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button>
+</div>
+<div id="rozet" class="big" hidden>Tekrar<span>Geçmek için dokun ya da Boşluk</span></div>
+<div id="say" class="big" aria-live="polite"></div>
+<div id="alt" hidden><div id="plaka"><div id="ad" class="big"></div><i><u id="guc"></u></i><div id="sutg"><u></u></div></div><canvas id="radar" aria-hidden="true"></canvas></div>
+<div id="altyazi" hidden></div>
+<div id="tip" hidden>Koşmak için parmağını ekranın solunda sürükle</div>
+<div id="joy" hidden><i></i></div>
+<div id="pad" hidden><button id="bs">Şut</button><button id="bp">Pas</button><button id="bo">Orta</button></div>
+<div id="sevinc" hidden role="group" aria-label="Gol sevinci seç"></div>
+<div id="seri" hidden></div>
+<div id="gecis"></div>
+
+<style>
+.panel{position:fixed;background:#0b1410f2;overflow:auto;padding:22px;overscroll-behavior:contain}
+#menu,#kariyer{left:0;top:0;bottom:0;width:min(470px,50vw);padding:26px 28px;display:flex;flex-direction:column;gap:15px}
+#menu h1,#kariyer h1{font-size:62px}
+#menu p,#kariyer p{margin:4px 0 0;color:var(--dim)}
+fieldset{border:0;margin:0;padding:0}.tam{grid-column:1/-1}
+legend{font-weight:700;padding:0 0 6px}
+#teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#teams button{background:var(--soft);padding:8px 3px 6px;font-size:13px;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:4px}
+#teams svg{width:46px;height:42px}
+.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;background:var(--soft);padding:0 4px;font-size:15px}
+#teams button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.go{display:flex;gap:8px;flex-wrap:wrap}
+.go button{flex:1 1 140px;min-height:54px;font-size:18px;background:var(--soft)}
+.go button:first-child{background:var(--hot);color:#fff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:15px}
+dt{font-weight:700}dd{margin:0;color:var(--dim)}
+#menu small{font-size:13px;color:var(--dim)}
+#card{left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));max-height:calc(100% - 32px);border-radius:14px;display:grid;gap:16px}
+#card h2{font-size:42px}
+#card .res{font-size:72px;text-align:center}
+#card p{margin:0}
+.bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:4px 10px;font-weight:700}
+.bar span:first-child{grid-column:1/4;text-align:center;font-weight:500}
+.bar i{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:3px}
+.bar i u{display:block;height:100%}
+.bar em{font-style:normal;text-align:right}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{display:flex;justify-content:space-between;gap:10px;background:var(--soft);padding:9px 12px;border-radius:8px}
+li.now{background:var(--paper);color:var(--ink)}
+select,input{width:100%;height:44px;border:0;border-radius:8px;background:var(--soft);color:var(--paper);font:700 16px Barlow,system-ui,sans-serif;padding:0 12px;margin:0}
+select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:grid;gap:6px;font-weight:700;align-content:start}
+#teams{margin-top:6px}
+button:disabled{opacity:.4;cursor:default}
+.go button:nth-child(3){flex-basis:100%}#menu .go button:nth-child(3){background:#2a5c42}
+#menu .go button:first-child{order:0}
+.ters button:first-child,.ters button{background:var(--soft)!important;color:var(--paper);font-size:16px;min-height:44px}
+#kariyer{width:min(540px,54vw)}#kariyer>*{flex:none}
+#kariyer header{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+#kariyer header h1{font-size:44px;overflow-wrap:anywhere}
+.kno{font-size:46px;background:var(--hot);color:#fff;border-radius:10px;min-width:66px;height:66px;line-height:66px;text-align:center;padding:0 8px}
+.gen{text-align:center}.gen b{font-size:46px;display:block}
+#kariyer small,#card small{font-size:13px;color:var(--dim)}
+.ist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ist div{background:var(--soft);border-radius:8px;padding:10px 6px 8px;text-align:center;line-height:1.2}.ist b{display:block;font-size:30px}
+nav.seg{flex-wrap:wrap}nav.seg button{flex:1 1 auto;padding:0 10px}
+.kart{background:var(--soft);border-radius:10px;padding:16px}.kart h2{font-size:28px}
+.mac{text-align:center}.mac div{display:grid;grid-template-columns:44px 1fr auto 1fr 44px;gap:10px;align-items:center;margin:8px 0 4px;font-size:18px;line-height:1.15}.mac svg{width:44px;height:40px}.mac .big{font-size:28px}
+.cub{display:grid;grid-template-columns:118px 1fr 34px;gap:12px;align-items:center;font-weight:700}.cub i{height:10px;border-radius:5px;background:#ffffff24;overflow:hidden}.cub u{display:block;height:100%}.cub b{text-align:right}
+.oz{grid-template-columns:118px 1fr 28px 48px}.oz button{background:var(--paper);color:var(--ink);font-size:22px}
+.form b{display:inline-block;background:var(--soft);color:var(--paper);border-radius:6px;padding:3px 9px;margin-left:6px}
+#kariyer .form b.iyi,.rey b.iyi{background:#53d06a;color:#06210d}#kariyer .form b.kotu,.rey b.kotu{background:#ff5a3c;color:#fff}
+.yuvalar{display:grid;gap:10px}.yuva h2{font-size:30px}.yuva h2 span{color:var(--dim)}.yuva p{font-size:15px}.yuva .go{margin-top:12px}.yuva .go button{min-height:46px;font-size:16px;background:#33483e}.yuva .go button:first-child{background:var(--hot);flex-grow:2}
+.bos{display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:2px dashed #ffffff38}.bos button{background:var(--paper);color:var(--ink);padding:0 18px}
+p .iyi{color:#7be58f}
+.alt{font-size:26px;padding-bottom:4px}#kariyer .hab{color:var(--paper);border-top:1px solid #ffffff1f;padding:7px 0 3px}
+#kariyer .hata{color:#ff9580}#kariyer .hata:empty{display:none}#kariyer .bilgi{background:#2a5c42;color:#fff;border-radius:8px;padding:10px 14px}
+#kariyer li{align-items:center}.kl{display:flex;align-items:center;gap:10px}.kl svg{width:40px;height:36px;flex:none}.kl small{display:block;line-height:1.2}
+#kariyer li button{background:var(--paper);color:var(--ink);padding:0 14px}.tk{display:flex;align-items:center;gap:12px;text-align:right;line-height:1.2;flex:none}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-size:13px;color:var(--dim)}td,th{padding:6px 8px}td:nth-child(n+3),th:nth-child(n+3){text-align:right}tr.now{background:var(--paper);color:var(--ink)}tbody tr+tr{border-top:1px solid #ffffff14}
+.rey{display:flex;gap:16px;align-items:center}.rey b{flex:none;font-size:46px;background:#0b1410;border-radius:10px;padding:10px 14px}
+@media(max-width:760px){#kariyer{width:100%}#kariyer header h1{font-size:34px}.kno{font-size:34px;min-width:52px;height:52px;line-height:52px}.tk{gap:8px}.tk small{max-width:84px}#kariyer li{padding:9px 10px}.mac div{font-size:16px}}
+@media(max-width:760px){
+ #menu,#kariyer{width:100%;top:auto;height:62%;border-radius:16px 16px 0 0;padding:18px 16px;gap:13px}
+ #menu h1,#kariyer h1{font-size:42px}
+}
+@media(max-height:480px){#menu{padding:14px 20px;gap:10px}#menu h1{font-size:34px}#menu p{display:none}#teams svg{height:30px}#teams button{padding:5px 3px}.go button{min-height:46px}}
+</style>
+<main id="menu" class="panel" hidden>
+  <div><h1>Minik Derbi</h1><p>Takımını seç, altıya altı maça çık.</p></div>
+  <fieldset><legend>Takımın</legend><select id="lig" aria-label="Lig seç"></select><div id="teams"></div></fieldset>
+  <div class="go"><button id="play">Maça başla</button><button id="cup">Kupaya katıl</button><button id="kar">Kariyer modu</button></div>
+  <div class="iki">
+  <fieldset><legend>Zorluk</legend><div class="seg" id="diff"></div></fieldset>
+  <fieldset><legend>Maç süresi</legend><div class="seg" id="len"></div></fieldset>
+  <fieldset><legend>Maç yeri</legend><div class="seg" id="evs"></div></fieldset>
+  <fieldset><legend>Kamera</legend><div class="seg" id="kam"></div></fieldset>
+  <fieldset class="tam"><legend>Zaman</legend><div class="seg" id="zms"></div></fieldset>
+  <fieldset class="tam"><legend>Hava</legend><div class="seg" id="hvs"></div></fieldset>
+  <fieldset><legend>Türkçe spiker</legend><div class="seg" id="sps"></div></fieldset>
+  <fieldset><legend>Ofsayt</legend><div class="seg" id="ofs"></div></fieldset>
+  <fieldset><legend>Grafik</legend><div class="seg" id="gfx"></div></fieldset>
+  </div>
+  <dl id="keys"></dl>
+  <small>Oyuncu modeli MakeHuman temel ağından (CC0), spiker sesi Supertonic 3 yapay ses modeliyle üretildi. Kulüp güçleri tahminidir, oyuncu isimleri hayalidir. Oyunun kulüplerle bağlantısı yoktur.</small>
+</main>
+<section id="kariyer" class="panel" aria-label="Kariyer" hidden></section>
+<section id="card" class="panel" hidden></section>
+<div id="yuk"><h1>Minik Derbi</h1><div><i id="yuzde"></i></div><p>Stat ve oyuncular hazırlanıyor</p></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="oyun.js"></script>
+</body>
+</html>
